@@ -1,1 +1,1 @@
-Welcome to the innovation-curious-coffee wiki!
+Use the page navigation on the right to view various aspects of Curious Coffee.
