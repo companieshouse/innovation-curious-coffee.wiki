@@ -1,8 +1,0 @@
-## Introduction
-Curious Coffee is, unfortunately, currently heavily reliant on certain services being in place to be able to function correctly. Below you will find a note of what is currently depended upon.
-
-### MongoDB
-There is a hard dependency on a MongoDB instance running for the application to start up correctly (see [here](https://github.com/companieshouse/innovation-curious-coffee/blob/master/src/app.js#L57)). If it cannot find a running MongoDB instance, it will not start up. It doesn't matter WHERE the MongoDB instance is, just that there is one running and the config is configured to look at that instance. This needs to be wrapped in a generic DB service so that it can be stripped out and replaced with whatever provider the user wants.
-
-### AWS-SES
-Unfortunately, this one is a huge pain point. Curious Coffee is hard-bound to AWS due to it's use of AWS-SES to send emails. It is currently hard-coded in [here](https://github.com/companieshouse/innovation-curious-coffee/blob/master/src/admin/match/email/email.js#L37), [here](https://github.com/companieshouse/innovation-curious-coffee/blob/master/src/verify/verify.js#L51) and [here](https://github.com/companieshouse/innovation-curious-coffee/blob/master/src/registration/register/register.js#L117). Apart from the awful code and no modular pattern being implemented for this lending it to be duplicated in 3 places, it ideally needs to be wrapped in some kind of generic email service so that anyone can strip out AWS-SES and replace it with whatever provider the user wants.
